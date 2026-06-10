@@ -4,7 +4,7 @@
   detached interior islands (fill_holes is a no-op on each component).
 - Paint-order correctness: recompose the sheets in scheduled order in
   software; the result must match the snapped input (modulo dropped tiny
-  holes and min-feature edits, which are reported as a deviation fraction).
+  holes and boundary simplification, reported as a deviation fraction).
 """
 
 from __future__ import annotations

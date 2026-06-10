@@ -31,14 +31,8 @@ def main(argv: list[str] | None = None) -> int:
                         "(default: light -> dark)")
     p.add_argument("--print-width", type=float, default=200.0, metavar="MM",
                    help="physical width of the printed image area (default 200)")
-    p.add_argument("--nozzle", type=float, default=0.4, metavar="MM",
-                   help="nozzle diameter (default 0.4)")
     p.add_argument("--plate-thickness", type=float, default=1.0, metavar="MM",
                    help="stencil plate thickness (default 1.0)")
-    p.add_argument("--min-feature", type=float, default=None, metavar="MM",
-                   help="minimum printable feature size (default: 1.5 x nozzle)")
-    p.add_argument("--min-feature-policy", choices=("thicken", "drop", "flag"),
-                   default="thicken", help="what to do with sub-floor slots/walls")
     p.add_argument("--snap-tolerance", type=float, default=12.0,
                    help="RGB distance treated as 'near palette' (default 12)")
     p.add_argument("--despeckle", type=int, default=9, metavar="PX",
@@ -68,9 +62,8 @@ def main(argv: list[str] | None = None) -> int:
 
     cfg = Config(
         input_path=a.input, out_dir=a.out, palette=a.palette, background=a.background,
-        color_order=a.color_order, print_width_mm=a.print_width, nozzle_mm=a.nozzle,
-        plate_thickness_mm=a.plate_thickness, min_feature_mm=a.min_feature,
-        min_feature_policy=a.min_feature_policy, snap_tolerance=a.snap_tolerance,
+        color_order=a.color_order, print_width_mm=a.print_width,
+        plate_thickness_mm=a.plate_thickness, snap_tolerance=a.snap_tolerance,
         despeckle_px=a.despeckle, min_hole_area=a.min_hole_area,
         simple_boundary=a.simple_boundary, smoothness=a.smoothness,
         paint_background=a.paint_background, margin_mm=a.margin,

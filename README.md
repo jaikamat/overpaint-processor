@@ -27,8 +27,7 @@ overpaint art.png \
   --palette "#ffffff,#e8732c,#1a1a1a" \      # optional; auto-detected if omitted
   --background "#ffffff" \                    # optional; default: border color
   --color-order "#ffffff,#e8732c,#1a1a1a" \   # paint sequence; default light->dark
-  --print-width 200 --nozzle 0.4 --plate-thickness 1.0 \
-  --min-feature-policy thicken \              # thicken | drop | flag
+  --print-width 200 --plate-thickness 1.0 \
   --out ./stencils/ --debug
 ```
 
@@ -40,7 +39,7 @@ Outputs in `--out`:
   pins), watertight, prints flat with no supports.
 - `guide.txt` / `guide.svg` — paint order with color swatches.
 - `report.txt` — full log of every decision (palette, scheduling,
-  simplification, every min-feature action).
+  simplification).
 - `debug/` (with `--debug`) — snapped input, per-color layers, level maps
   colored by nesting depth, per-sheet hole previews, the software-recomposed
   result, and a diff against the input (cf. paper Fig. 2).
@@ -57,20 +56,17 @@ Outputs in `--out`:
   hole, so the stack only assembles one way. Pin with filament offcuts or
   dowels (`--pin-diameter`, default 4 mm).
 
-## Minimum-feature enforcement (why it's in the tool, not the slicer)
+## Art fidelity comes first (printability is the slicer's job)
 
-Stencil linework is *holes* (paint slots) or thin *walls* between holes.
-Below ~one extrusion width, slicers fail silently and destructively: a
-narrow slot gets bridged solid (the line vanishes), a thin wall gets
-dropped (adjacent holes merge). The tool computes the px↔mm scale from
-`--print-width` and `--nozzle`, finds every sub-floor slot and wall, and —
-per `--min-feature-policy` — thickens it to the printable floor, drops it,
-or flags it. Every action is reported, and the recomposition check reports
-exactly how much the final image deviates as a result.
-
-Truly hairline linework may need a larger (tiled) print, a smaller nozzle,
-or a non-stencil pass for the line layer — detection and reporting are in
-scope here; tiling is not (yet).
+The tool deliberately does **not** thicken, drop, or otherwise rework
+geometry to match a nozzle size. Tapered brush strokes, hairline tips, and
+other fine markmaking pass through at full input resolution; the SVG/STL
+record the art as drawn. Whether a given slot or wall actually resolves on
+a given printer depends on the nozzle, the slicer's thin-wall handling, and
+the print scale — decisions that belong in the slicer, where you can see
+the toolpath preview. If fine linework disappears or fuses in the slicer
+preview, print larger (`--print-width`), use a smaller nozzle, or enable
+your slicer's thin-wall/arachne options.
 
 ## Pipeline
 
@@ -93,8 +89,7 @@ scope here; tiling is not (yet).
    (`--simple-boundary` iterations), contour smoothing via
    `--smoothness`/100 mm Douglas-Peucker tolerance. A solidity guard keeps
    the bridge-free invariant.
-7. **Min-feature enforcement** — see above.
-8. **Validation** — bridge-free check (every hole solid and connected) and
+7. **Validation** — bridge-free check (every hole solid and connected) and
    full recomposition against the snapped input.
 
 ## Tests

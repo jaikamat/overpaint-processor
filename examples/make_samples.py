@@ -31,7 +31,7 @@ def main():
     disc(img, 370, 360, 34, WHITE)
     disc(img, 370, 360, 14, BLACK)
 
-    # a thin line (tests min-feature enforcement): 2px black slot
+    # a thin line (tests fine-linework fidelity): 2px black slot
     img[40:44, 60:460] = BLACK
 
     Image.fromarray(img).save(os.path.join(out, "sample.png"))

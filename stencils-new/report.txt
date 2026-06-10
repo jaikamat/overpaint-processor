@@ -1,0 +1,15 @@
+detected background: #ffffff
+detected palette: #ffffff, #808080, #000000
+snapped 10577054 px to 2 paint color(s) + background; 4.11% beyond snap tolerance; despeckled 13265 px
+scale: 0.0943 mm/px (image 4241x2494 px -> 400.0 x 235.2 mm)
+WARNING: 34 enclosed background region(s) found: these sit inside painted areas and will be restored with background-colored paint (#ffffff). You will need pigment matching the substrate, or pass --paint-background never to leave them painted over.
+WARNING: dropped 1638 hole(s) below min area (1058 px).
+color order (light->dark): #ffffff -> #808080 -> #000000
+scheduled 107 hole(s) onto 5 sheet(s)
+sheet 1 (#ffffff): simplification merged 5422 px, pocket guard adjusted 1198 px
+sheet 2 (#808080): simplification merged 19884 px, pocket guard adjusted 4 px
+sheet 4 (#ffffff): simplification merged 537 px
+bridge-free check: FAIL (1 sheet(s))
+paint-order recomposition mismatch: 0.714% of pixels (expected sources: dropped tiny holes, boundary simplification)
+wrote 5 sheet SVG(s) + STL(s), guide.txt, guide.svg -> ./stencils-new
+debug visualizations -> ./stencils-new/debug

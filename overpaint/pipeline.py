@@ -7,7 +7,6 @@ from dataclasses import dataclass, field
 
 from . import palette as pal
 from .holes import build_holes, default_color_order, schedule
-from .minfeature import enforce_min_feature, residual_subfloor_px
 from .outputs import PlateSpec, sheet_polygons_mm, write_guide, write_sheet_stl, write_sheet_svg
 from .simplify import simplify_sheets
 from .verify import verify
@@ -21,10 +20,7 @@ class Config:
     background: str | None = None             # hex
     color_order: list[str] | None = None      # hex strings, paint order
     print_width_mm: float = 200.0
-    nozzle_mm: float = 0.4
     plate_thickness_mm: float = 1.0
-    min_feature_mm: float | None = None       # default derived from nozzle
-    min_feature_policy: str = "thicken"       # thicken | drop | flag
     snap_tolerance: float = 12.0
     despeckle_px: int = 9
     min_hole_area: float = 0.0001
@@ -109,21 +105,11 @@ def run(cfg: Config, log=print) -> RunResult:
     for line in simplify_sheets(sheets, cfg.simple_boundary):
         say(line)
 
-    # --- stage 5: minimum-feature enforcement ---
-    mf = enforce_min_feature(sheets, mm_per_px, cfg.nozzle_mm,
-                             cfg.min_feature_mm, cfg.min_feature_policy)
-    for line in mf.lines():
-        say(line)
-    residual = residual_subfloor_px(sheets, mf.floor_px)
-    if residual and cfg.min_feature_policy != "flag":
-        say(f"WARNING: {residual} px of sub-floor features remain after enforcement "
-            f"(usually walls created by slot thickening); inspect debug output.")
-
     # --- validation ---
     vr = verify(sheets, snap)
     say(f"bridge-free check: {'PASS' if vr.bridge_free else f'FAIL ({vr.bridge_violations} sheet(s))'}")
     say(f"paint-order recomposition mismatch: {vr.mismatch_frac:.3%} of pixels "
-        f"(expected sources: dropped tiny holes, min-feature edits)")
+        f"(expected sources: dropped tiny holes, boundary simplification)")
 
     # --- outputs ---
     spec = PlateSpec(
