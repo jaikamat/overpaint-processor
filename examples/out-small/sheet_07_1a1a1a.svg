@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104.0mm" height="104.0mm" viewBox="0 0 104.000 104.000">
+  <title>sheet 7/7 - paint #1a1a1a</title>
+  <rect x="0" y="0" width="104.000" height="104.000" fill="#e8e8e8" stroke="#333" stroke-width="0.3"/>
+  <g fill="#1a1a1a" fill-rule="evenodd" stroke="#000" stroke-width="0.1">
+    <path d="M 68.250,72.078 L 67.156,71.766 L 66.297,70.906 L 65.984,69.812 L 66.297,68.719 L 67.156,67.859 L 68.250,67.547 L 69.344,67.859 L 70.203,68.719 L 70.516,69.812 L 70.203,70.906 L 69.344,71.766 L 68.250,72.078 Z"/>
+  </g>
+  <circle cx="6.000" cy="6.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <circle cx="98.000" cy="6.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <circle cx="6.000" cy="98.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <circle cx="98.000" cy="98.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <circle cx="16.000" cy="6.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <text x="12.0" y="100.0" font-size="4.0" font-family="monospace" fill="#333">sheet 7/7 - paint #1a1a1a</text>
+</svg>

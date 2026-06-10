@@ -1,0 +1,37 @@
+detected background: #ffffff
+detected palette: #ffffff, #808080, #000000
+snapped 10577054 px to 2 paint color(s) + background; 4.11% beyond snap tolerance; despeckled 13265 px
+scale: 0.0472 mm/px (image 4241x2494 px -> 200.0 x 117.6 mm)
+WARNING: 34 enclosed background region(s) found: these sit inside painted areas and will be restored with background-colored paint (#ffffff). You will need pigment matching the substrate, or pass --paint-background never to leave them painted over.
+WARNING: dropped 1638 hole(s) below min area (1058 px).
+color order (light->dark): #ffffff -> #808080 -> #000000
+scheduled 107 hole(s) onto 5 sheet(s)
+sheet 1 (#ffffff): simplification merged 5422 px, pocket guard adjusted 1198 px
+sheet 2 (#808080): simplification merged 19884 px, pocket guard adjusted 4 px
+sheet 4 (#ffffff): simplification merged 537 px
+minimum feature floor: 0.60 mm (12.7 px)
+  sheet 1: thickened 665 sub-floor slot region(s), 25.20 mm^2
+  sheet 1: thickened 1001 sub-floor wall region(s), 19.92 mm^2
+  sheet 2: thickened 827 sub-floor slot region(s), 51.15 mm^2
+  sheet 2: thickened 1430 sub-floor wall region(s), 53.74 mm^2
+  sheet 3: thickened 3409 sub-floor slot region(s), 110.43 mm^2
+  sheet 3: thickened 4188 sub-floor wall region(s), 93.19 mm^2
+  sheet 4: thickened 886 sub-floor slot region(s), 11.62 mm^2
+  sheet 4: thickened 1002 sub-floor wall region(s), 25.11 mm^2
+  sheet 5: thickened 297 sub-floor slot region(s), 6.04 mm^2
+  sheet 5: thickened 354 sub-floor wall region(s), 7.79 mm^2
+  note: sheet 1: absorbed 1309 px of plate that became enclosed (would detach physically).
+  note: sheet 2: absorbed 10017 px of plate that became enclosed (would detach physically).
+  note: sheet 3: absorbed 22972 px of plate that became enclosed (would detach physically).
+  note: sheet 4: absorbed 15685 px of plate that became enclosed (would detach physically).
+  note: hairline linework detected near/below the printable floor. Truly fine lines may need a larger (tiled) print or a non-stencil pass for the line layer (out of MVP scope).
+WARNING: 166532 px of sub-floor features remain after enforcement (usually walls created by slot thickening); inspect debug output.
+bridge-free check: PASS
+paint-order recomposition mismatch: 4.697% of pixels (expected sources: dropped tiny holes, min-feature edits)
+sheet 1 STL: exported, but mesh is not watertight; check in slicer
+sheet 2 STL: exported, but mesh is not watertight; check in slicer
+sheet 3 STL: exported, but mesh is not watertight; check in slicer
+sheet 4 STL: exported, but mesh is not watertight; check in slicer
+sheet 5 STL: exported, but mesh is not watertight; check in slicer
+wrote 5 sheet SVG(s) + STL(s), guide.txt, guide.svg -> ./stencils
+debug visualizations -> ./stencils/debug

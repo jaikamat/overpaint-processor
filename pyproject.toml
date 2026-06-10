@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "overpaint"
+version = "0.1.0"
+description = "Bridge-free multi-layer stencil generator for 3D printing (OVERPAINT, SIGGRAPH Asia 2022)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pillow",
+    "scikit-image",
+    "shapely",
+    "trimesh",
+    "mapbox-earcut",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+overpaint = "overpaint.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["overpaint*"]

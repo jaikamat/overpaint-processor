@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="174.0mm" height="174.0mm" viewBox="0 0 174.000 174.000">
+  <title>sheet 3/3 - paint #ffffff</title>
+  <rect x="0" y="0" width="174.000" height="174.000" fill="#e8e8e8" stroke="#333" stroke-width="0.3"/>
+  <g fill="#ffffff" fill-rule="evenodd" stroke="#000" stroke-width="0.1">
+    <path d="M 76.160,80.701 L 72.059,80.701 L 70.301,79.822 L 68.689,78.211 L 67.518,75.867 L 67.518,72.645 L 67.811,72.352 L 67.811,71.766 L 68.396,70.594 L 69.275,69.715 L 68.982,69.422 L 69.422,68.982 L 69.715,69.275 L 70.594,68.396 L 71.766,67.811 L 72.352,67.811 L 72.645,67.518 L 75.867,67.518 L 76.746,68.104 L 77.332,68.104 L 79.822,70.301 L 80.701,72.059 L 80.701,76.160 L 80.408,76.453 L 80.408,77.039 L 78.797,79.236 L 78.504,79.236 L 77.039,80.408 L 76.453,80.408 L 76.160,80.701 Z"/>
+  </g>
+  <circle cx="6.000" cy="6.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <circle cx="168.000" cy="6.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <circle cx="6.000" cy="168.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <circle cx="168.000" cy="168.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <circle cx="16.000" cy="6.000" r="2.000" fill="#ffffff" stroke="#000" stroke-width="0.1"/>
+  <text x="12.0" y="170.0" font-size="4.0" font-family="monospace" fill="#333">sheet 3/3 - paint #ffffff</text>
+</svg>

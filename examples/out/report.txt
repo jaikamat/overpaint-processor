@@ -1,0 +1,12 @@
+detected background: #f0f0f0
+detected palette: #f0f0f0, #e8732c, #ffffff, #1a1a1a
+snapped 262144 px to 3 paint color(s) + background; 0.00% beyond snap tolerance; despeckled 0 px
+scale: 0.3906 mm/px (image 512x512 px -> 200.0 x 200.0 mm)
+color order (light->dark): #ffffff -> #f0f0f0 -> #e8732c -> #1a1a1a
+scheduled 9 hole(s) onto 7 sheet(s)
+minimum feature floor: 0.60 mm (1.5 px)
+  note: feature floor is below 2 px at this resolution; nothing to enforce (image resolution comfortably exceeds print resolution).
+bridge-free check: PASS
+paint-order recomposition mismatch: 0.000% of pixels (expected sources: dropped tiny holes, min-feature edits)
+wrote 7 sheet SVG(s) + STL(s), guide.txt, guide.svg -> examples/out
+debug visualizations -> examples/out/debug

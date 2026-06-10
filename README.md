@@ -1,0 +1,114 @@
+# overpaint — bridge-free multi-layer stencils for 3D printing
+
+Takes a single limited-palette illustration and produces a set of
+**bridge-free, multi-layer stencil plates** (SVG + STL) plus a painting
+guide, ready to 3D print flat. Based on Fukushima, Qi, Shen & Igarashi,
+*OVERPAINT: Automatic Multi-Layer Stencil Generation without Bridges*,
+SIGGRAPH Asia 2022 Technical Communications.
+
+Instead of holding isolated "islands" with thin bridges (which leave visible
+artifacts), each island is cut as part of a larger solid hole, painted, and
+the wrong-colored parts are **painted over** by later sheets with opaque
+pigment. Correct painting *order* replaces physical bridges: every sheet
+stays fully connected, nothing falls out, no bridge marks.
+
+**Physical requirements:** opaque pigments, and full drying between layers.
+
+## Install
+
+```sh
+python3 -m venv .venv && .venv/bin/pip install -e .
+```
+
+## Use
+
+```sh
+overpaint art.png \
+  --palette "#ffffff,#e8732c,#1a1a1a" \      # optional; auto-detected if omitted
+  --background "#ffffff" \                    # optional; default: border color
+  --color-order "#ffffff,#e8732c,#1a1a1a" \   # paint sequence; default light->dark
+  --print-width 200 --nozzle 0.4 --plate-thickness 1.0 \
+  --min-feature-policy thicken \              # thicken | drop | flag
+  --out ./stencils/ --debug
+```
+
+Outputs in `--out`:
+
+- `sheet_NN_<hex>.svg` — one per sheet, real-world mm dimensions, holes as
+  closed paths. The canonical intermediate.
+- `sheet_NN_<hex>.stl` — extruded plate (outline − holes − registration
+  pins), watertight, prints flat with no supports.
+- `guide.txt` / `guide.svg` — paint order with color swatches.
+- `report.txt` — full log of every decision (palette, scheduling,
+  simplification, every min-feature action).
+- `debug/` (with `--debug`) — snapped input, per-color layers, level maps
+  colored by nesting depth, per-sheet hole previews, the software-recomposed
+  result, and a diff against the input (cf. paper Fig. 2).
+
+## Input notes
+
+- Use **PNG/TIFF/BMP/lossless WebP**. JPEG triggers a loud warning: lossy
+  compression turns flat fills into near-color noise at exactly the stage
+  the algorithm is most sensitive to. If you must use JPEG, the snap +
+  `--despeckle` cleanup absorbs most of it for well-separated palettes —
+  check `debug/00_snapped.png` and the level maps.
+- Anti-aliased edges are expected; the palette snap quantizes them hard.
+- Every plate carries 4 registration pin holes plus a 5th asymmetric keying
+  hole, so the stack only assembles one way. Pin with filament offcuts or
+  dowels (`--pin-diameter`, default 4 mm).
+
+## Minimum-feature enforcement (why it's in the tool, not the slicer)
+
+Stencil linework is *holes* (paint slots) or thin *walls* between holes.
+Below ~one extrusion width, slicers fail silently and destructively: a
+narrow slot gets bridged solid (the line vanishes), a thin wall gets
+dropped (adjacent holes merge). The tool computes the px↔mm scale from
+`--print-width` and `--nozzle`, finds every sub-floor slot and wall, and —
+per `--min-feature-policy` — thickens it to the printable floor, drops it,
+or flags it. Every action is reported, and the recomposition check reports
+exactly how much the final image deviates as a result.
+
+Truly hairline linework may need a larger (tiled) print, a smaller nozzle,
+or a non-stencil pass for the line layer — detection and reporting are in
+scope here; tiling is not (yet).
+
+## Pipeline
+
+1. **Palette snap** — deterministic nearest-palette mapping (replaces the
+   paper's K-means; the art's exact colors are preserved), plus despeckle.
+2. **Color decomposition** — one binary layer per paint color, border forced
+   to background so every sheet has a connected frame.
+3. **Level map** — 4-connected region labeling, nesting tree (root = border
+   frame, level = depth). Odd levels = the color ("hole levels"), even =
+   background showing through ("island levels").
+4. **Bridge-free holes (paper eq. 2)** — each hole = region ∪ everything
+   nested inside it = one connected solid blob. Enclosed true-background
+   regions get a background-color restore sheet (warned; see
+   `--paint-background`). Tiny holes below `--min-hole-area` are dropped.
+5. **Scheduling** — containment forest over all holes (across colors) +
+   greedy rounds of the user color order: a nested hole always paints after
+   its encloser.
+6. **Simplification** — boundaries that a later sheet repaints anyway are
+   free to change: 3×3 majority filter over "hole-able" pixels
+   (`--simple-boundary` iterations), contour smoothing via
+   `--smoothness`/100 mm Douglas-Peucker tolerance. A solidity guard keeps
+   the bridge-free invariant.
+7. **Min-feature enforcement** — see above.
+8. **Validation** — bridge-free check (every hole solid and connected) and
+   full recomposition against the snapped input.
+
+## Tests
+
+```sh
+.venv/bin/python -m pytest tests/
+```
+
+Covers the containment-tree torture cases (disc, donut, concentric rings,
+separate shapes, siblings), eq.-2 hole construction, schedule ordering,
+and pixel-exact recomposition before and after simplification.
+
+## Future work (out of MVP scope)
+
+Automatic tiling across plates for fine linework; Lab-space color matching;
+importance maps for semantic features (the paper's fix for lost eye
+highlights); brush-vs-spray edge compensation; GUI.

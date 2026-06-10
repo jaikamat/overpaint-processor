@@ -1,0 +1,19 @@
+OVERPAINT painting guide
+========================
+
+Background / substrate color: #f0f0f0
+Plate: 224.0 x 224.0 mm, 1.00 mm thick
+
+Requirements: OPAQUE pigments; let each layer DRY fully before the next.
+Align every plate on the registration pins; the 5th keying hole only
+fits one way.
+
+Paint in this exact order:
+
+   1. sheet_01  color #e8732c  (1 hole(s))
+   2. sheet_02  color #1a1a1a  (2 hole(s))
+   3. sheet_03  color #ffffff  (2 hole(s))
+   4. sheet_04  color #e8732c  (1 hole(s))
+   5. sheet_05  color #1a1a1a  (1 hole(s))
+   6. sheet_06  color #ffffff  (1 hole(s))
+   7. sheet_07  color #1a1a1a  (1 hole(s))

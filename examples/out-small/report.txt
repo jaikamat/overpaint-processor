@@ -1,0 +1,12 @@
+detected background: #f0f0f0
+detected palette: #f0f0f0, #e8732c, #ffffff, #1a1a1a
+snapped 262144 px to 3 paint color(s) + background; 0.00% beyond snap tolerance; despeckled 0 px
+scale: 0.1562 mm/px (image 512x512 px -> 80.0 x 80.0 mm)
+color order (light->dark): #ffffff -> #f0f0f0 -> #e8732c -> #1a1a1a
+scheduled 9 hole(s) onto 7 sheet(s)
+minimum feature floor: 0.60 mm (3.8 px)
+  sheet 2: thickened 1 sub-floor slot region(s), 39.06 mm^2
+  note: hairline linework detected near/below the printable floor. Truly fine lines may need a larger (tiled) print or a non-stencil pass for the line layer (out of MVP scope).
+bridge-free check: PASS
+paint-order recomposition mismatch: 0.618% of pixels (expected sources: dropped tiny holes, min-feature edits)
+wrote 7 sheet SVG(s) + STL(s), guide.txt, guide.svg -> examples/out-small

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140mm" height="80mm" viewBox="0 0 140 80">
+  <text x="4" y="9" font-size="5" font-family="monospace">OVERPAINT key - paint top to bottom, dry between</text>
+  <rect x="4" y="16" width="18" height="9" fill="#ffffff" stroke="#000" stroke-width="0.3"/>
+  <text x="26" y="22" font-size="4.2" font-family="monospace">1. sheet_01  #ffffff  20 hole(s) (bg restore)</text>
+  <rect x="4" y="28" width="18" height="9" fill="#808080" stroke="#000" stroke-width="0.3"/>
+  <text x="26" y="34" font-size="4.2" font-family="monospace">2. sheet_02  #808080  10 hole(s)</text>
+  <rect x="4" y="40" width="18" height="9" fill="#000000" stroke="#000" stroke-width="0.3"/>
+  <text x="26" y="46" font-size="4.2" font-family="monospace">3. sheet_03  #000000  56 hole(s)</text>
+  <rect x="4" y="52" width="18" height="9" fill="#ffffff" stroke="#000" stroke-width="0.3"/>
+  <text x="26" y="58" font-size="4.2" font-family="monospace">4. sheet_04  #ffffff  14 hole(s) (bg restore)</text>
+  <rect x="4" y="64" width="18" height="9" fill="#808080" stroke="#000" stroke-width="0.3"/>
+  <text x="26" y="70" font-size="4.2" font-family="monospace">5. sheet_05  #808080  7 hole(s)</text>
+</svg>

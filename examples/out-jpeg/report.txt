@@ -1,0 +1,14 @@
+snapped 262144 px to 2 paint color(s) + background; 1.73% beyond snap tolerance; despeckled 75 px
+scale: 0.2930 mm/px (image 512x512 px -> 150.0 x 150.0 mm)
+WARNING: 1 enclosed background region(s) found: these sit inside painted areas and will be restored with background-colored paint (#ffffff). You will need pigment matching the substrate, or pass --paint-background never to leave them painted over.
+WARNING: dropped 30 hole(s) below min area (26 px).
+color order (light->dark): #ffffff -> #808080 -> #141414
+scheduled 4 hole(s) onto 3 sheet(s)
+minimum feature floor: 0.60 mm (2.0 px)
+  sheet 2: thickened 1 sub-floor slot region(s), 70.38 mm^2
+  sheet 3: thickened 1 sub-floor slot region(s), 0.09 mm^2
+  note: hairline linework detected near/below the printable floor. Truly fine lines may need a larger (tiled) print or a non-stencil pass for the line layer (out of MVP scope).
+bridge-free check: PASS
+paint-order recomposition mismatch: 0.315% of pixels (expected sources: dropped tiny holes, min-feature edits)
+wrote 3 sheet SVG(s) + STL(s), guide.txt, guide.svg -> examples/out-jpeg
+debug visualizations -> examples/out-jpeg/debug
