@@ -28,6 +28,7 @@ overpaint art.png \
   --background "#ffffff" \                    # optional; default: border color
   --color-order "#ffffff,#e8732c,#1a1a1a" \   # paint sequence; default light->dark
   --print-width 200 --plate-thickness 1.0 \
+  --min-wall 0.45 \                           # solid-wall floor; 0 disables
   --out ./stencils/ --debug
 ```
 
@@ -58,15 +59,24 @@ Outputs in `--out`:
 
 ## Art fidelity comes first (printability is the slicer's job)
 
-The tool deliberately does **not** thicken, drop, or otherwise rework
-geometry to match a nozzle size. Tapered brush strokes, hairline tips, and
-other fine markmaking pass through at full input resolution; the SVG/STL
-record the art as drawn. Whether a given slot or wall actually resolves on
-a given printer depends on the nozzle, the slicer's thin-wall handling, and
-the print scale — decisions that belong in the slicer, where you can see
-the toolpath preview. If fine linework disappears or fuses in the slicer
-preview, print larger (`--print-width`), use a smaller nozzle, or enable
-your slicer's thin-wall/arachne options.
+Paint slots — the art's linework — are **never** thickened or dropped.
+Tapered brush strokes, hairline tips, and other fine markmaking pass
+through at full input resolution; the SVG/STL record the art as drawn. If a
+slot is too fine for a given nozzle to leave open, that's visible in the
+slicer's toolpath preview, and the remedy (print larger via
+`--print-width`, smaller nozzle, thin-wall/Arachne settings) stays in the
+slicer.
+
+Solid plate **walls** are the one exception, because slicers fail
+*structurally* on them: a wall below ~one extrusion width is dropped
+silently, merging the holes around it — and any plate region that wall was
+holding becomes a detached island. `--min-wall` (default 0.45 mm, one
+extrusion width for a 0.4 mm nozzle; 0 disables) guarantees every wall in
+the emitted geometry meets the floor by shaving the adjacent hole edges —
+the smallest art deviation that keeps the plate sliceable, applied only
+where the plate actually pinches and reported per sheet in mm². The floor
+is enforced on the final vector geometry *after* contour smoothing, so the
+guarantee holds exactly in the SVG/STL you print.
 
 ## Pipeline
 

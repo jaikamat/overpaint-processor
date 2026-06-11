@@ -1,0 +1,24 @@
+detected background: #ffffff
+detected palette: #ffffff, #808080, #000000
+snapped 10577054 px to 2 paint color(s) + background; 4.11% beyond snap tolerance; despeckled 13265 px
+scale: 0.0472 mm/px (image 4241x2494 px -> 200.0 x 117.6 mm)
+WARNING: 34 enclosed background region(s) found: these sit inside painted areas and will be restored with background-colored paint (#ffffff). You will need pigment matching the substrate, or pass --paint-background never to leave them painted over.
+WARNING: dropped 1638 hole(s) below min area (1058 px).
+color order (light->dark): #ffffff -> #808080 -> #000000
+scheduled 107 hole(s) onto 5 sheet(s)
+sheet 1 (#ffffff): simplification merged 5422 px, pocket guard adjusted 1198 px
+sheet 2 (#808080): simplification merged 19884 px, pocket guard adjusted 4 px
+sheet 4 (#ffffff): simplification merged 537 px
+bridge-free check: FAIL (1 sheet(s))
+paint-order recomposition mismatch: 0.714% of pixels (expected sources: dropped tiny holes, boundary simplification)
+sheet 1: min-wall: thickened 11 sub-floor wall fragment(s) to 0.45 mm, shaved 7.09 mm^2 of hole edge
+sheet 2: min-wall: thickened 39 sub-floor wall fragment(s) to 0.45 mm, shaved 37.78 mm^2 of hole edge
+sheet 2 STL: exported, but mesh is not watertight; check in slicer
+sheet 3: min-wall: thickened 42 sub-floor wall fragment(s) to 0.45 mm, shaved 47.48 mm^2 of hole edge
+sheet 3 STL: exported, but mesh is not watertight; check in slicer
+sheet 4: min-wall: thickened 6 sub-floor wall fragment(s) to 0.45 mm, shaved 14.58 mm^2 of hole edge
+sheet 4 STL: exported, but mesh is not watertight; check in slicer
+sheet 5: min-wall: thickened 4 sub-floor wall fragment(s) to 0.45 mm, shaved 2.01 mm^2 of hole edge
+sheet 5 STL: exported, but mesh is not watertight; check in slicer
+wrote 5 sheet SVG(s) + STL(s), guide.txt, guide.svg -> ./stencils-new-prusa
+debug visualizations -> ./stencils-new-prusa/debug

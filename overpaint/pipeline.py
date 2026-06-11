@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from . import palette as pal
 from .holes import build_holes, default_color_order, schedule
+from .minwall import enforce_min_wall
 from .outputs import PlateSpec, sheet_polygons_mm, write_guide, write_sheet_stl, write_sheet_svg
 from .simplify import simplify_sheets
 from .verify import verify
@@ -21,6 +22,7 @@ class Config:
     color_order: list[str] | None = None      # hex strings, paint order
     print_width_mm: float = 200.0
     plate_thickness_mm: float = 1.0
+    min_wall_mm: float = 0.45
     snap_tolerance: float = 12.0
     despeckle_px: int = 9
     min_hole_area: float = 0.0001
@@ -119,6 +121,11 @@ def run(cfg: Config, log=print) -> RunResult:
     )
     for sheet in sheets:
         polys = sheet_polygons_mm(sheet, mm_per_px, cfg.smoothness, spec)
+        # Wall floor runs on the final vectors (post-smoothing), so its edits
+        # show up here as shaved mm^2, not in the raster mismatch % above.
+        polys, mw_lines = enforce_min_wall(polys, spec, cfg.min_wall_mm)
+        for line in mw_lines:
+            say(f"sheet {sheet.index + 1}: {line}")
         base = os.path.join(cfg.out_dir, f"sheet_{sheet.index + 1:02d}_{sheet.hex.lstrip('#')}")
         write_sheet_svg(base + ".svg", sheet, polys, spec, len(sheets))
         if not cfg.no_stl:

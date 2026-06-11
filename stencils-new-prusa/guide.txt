@@ -2,7 +2,7 @@ OVERPAINT painting guide
 ========================
 
 Background / substrate color: #ffffff
-Plate: 424.0 x 259.2 mm, 1.00 mm thick
+Plate: 224.0 x 141.6 mm, 1.00 mm thick
 
 Requirements: OPAQUE pigments; let each layer DRY fully before the next.
 Align every plate on the registration pins; the 5th keying hole only
