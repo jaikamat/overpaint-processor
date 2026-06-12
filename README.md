@@ -22,6 +22,23 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 
 ## Use
 
+The everyday invocation — palette and color order auto-detected, 200 mm wide
+print, walls guaranteed printable on a 0.4 mm nozzle (Prusa defaults):
+
+```sh
+.venv/bin/overpaint art.png --print-width 200 --min-wall 0.45 \
+  --out ./stencils --debug
+```
+
+`--min-wall 0.45` and `--print-width 200` are already the defaults, so the
+short form is just `.venv/bin/overpaint art.png --out ./stencils --debug` —
+they're spelled out above because they're the two knobs you'll actually
+adjust (physical size, and the wall floor for a different nozzle). Check
+`report.txt` for what the run decided and `debug/04_composite.png` for a
+preview of the painted result.
+
+All the knobs:
+
 ```sh
 overpaint art.png \
   --palette "#ffffff,#e8732c,#1a1a1a" \      # optional; auto-detected if omitted
